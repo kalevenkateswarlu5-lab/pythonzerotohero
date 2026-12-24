@@ -1,0 +1,5 @@
+// Mee existing rules ni DELETE cheyakandi.
+// Ee block ni "match /databases/{database}/documents {" lopala ADD cheyandi.
+match /pyhero_users/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
