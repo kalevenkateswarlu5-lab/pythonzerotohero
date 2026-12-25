@@ -307,6 +307,7 @@ function QuizExam({questions,onComplete}) {
   );
 }
 function Level({i,data,save}){
+  console.log("Level:", i, "Quiz Questions:", L[i][8]);
  const [t,les,ex,q,opts,ans,task,sol]=L[i],
 [questions,setQuestions]=useState(L[i][8]||[]),
 [pick,setPick]=useState(null),
@@ -336,6 +337,16 @@ h('div',{className:'mt-3'},btn(data.done?.[i]?'Lesson completed ✓':'Mark lesso
   questions,
   onComplete:(score,total)=>{
     save({quiz:{[i]:score>=Math.ceil(total*0.6)}});
+  }
+}),
+questions.length > 0 && h(QuizExam,{
+  questions,
+  onComplete:(score,total)=>{
+    save({
+      quiz:{
+        [i]: score >= Math.ceil(total * 0.6)
+      }
+    });
   }
 }),
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Coding question: '+task),
