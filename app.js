@@ -54,7 +54,7 @@ function Auth(){
   reg&&field('name','Name (ex: ravi21)'),field('email','Email','email'),field('pass','Password','password'),
   h('p',{className:'text-red-500'},err),
   h('button',{className:'btn w-full'},reg?'Register':'Login'),
-  h('button',{type:'button',className:'underline',onClick:()=>setReg(!reg)},reg?'Account undi? Login':'new account? Register'));
+  h('button',{type:'button',className:'underline',onClick:()=>setReg(!reg)},reg?'Account undi? Login':'New account? Register'));
 }
 function MonacoEditor({value,onChange}){
   const ref=React.useRef(null);
