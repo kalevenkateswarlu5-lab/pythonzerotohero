@@ -190,9 +190,20 @@ function Code({start,onSave}){
    },running?'Running...':'▶ Run Code'),
 
    onSave&&h('button',{
-    className:'btn',
-    onClick:()=>onSave(c)
-   },'💾 Save Code'),
+  className:'btn',
+  onClick:async()=>{
+    console.log('Save button clicked');
+    console.log('Code:',c);
+
+    try{
+      await onSave(c);
+      alert('Code saved successfully!');
+    }catch(error){
+      console.error(error);
+      alert('Save failed: '+error.message);
+    }
+  }
+},'💾 Save Code'),
 
    h('button',{className:'btn',onClick:reset},'↺ Reset'),
    h('button',{className:'btn',onClick:clearOutput},'Clear Output')
