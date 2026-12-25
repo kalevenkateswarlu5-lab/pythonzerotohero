@@ -332,6 +332,12 @@ h('div',{className:'mt-3'},btn(data.done?.[i]?'Lesson completed ✓':'Mark lesso
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Quiz: '+q),
    opts.map((o,j)=>h('button',{key:j,className:'block in text-left mb-2',onClick:()=>{setPick(j);if(j===ans)save({quiz:{[i]:true}})}},o)),
    pick!==null&&h('p',null,pick===ans?'Correct! 🎉':'Wrong, malli try cheyandi')),
+   questions.length>0 && h(QuizExam,{
+  questions,
+  onComplete:(score,total)=>{
+    save({quiz:{[i]:score>=Math.ceil(total*0.6)}});
+  }
+}),
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Coding question: '+task),
    h(Code,{start:data.code?.[i]||'# mee code ikkada raayandi\n',onSave:c=>save({code:{[i]:c}})}),
    h('button',{className:'underline mt-2',onClick:()=>setShow(!show)},show?'Solution daachu':'Solution chudu'),show&&h('pre',null,sol));
