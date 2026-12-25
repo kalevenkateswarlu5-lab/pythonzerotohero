@@ -370,16 +370,18 @@ const [running,setRunning]=useState(false);
  if(user===undefined)return h('p',{className:'p-6'},'Loading...');
  if(!user)return h(Auth);
  if(!data)return h('p',{className:'p-6'},err||'Loading...');
- const save=o=>{
-  console.log("Saving data:",o);
+ const save = async o => {
+  try {
+    await db.doc('pyhero_users/' + user.uid)
+      .set(o, { merge: true });
 
-  db.doc('pyhero_users/'+user.uid)
-    .set(o,{merge:true})
-    .then(()=>console.log("Saved successfully!"))
-    .catch(e=>{
-      console.error("Save error:",e);
-      alert(e.message);
-    });
+    console.log("Saved successfully:", o);
+    return true;
+  } catch (e) {
+    console.error("Save error:", e);
+    alert("Save failed: " + e.message);
+    throw e;
+  }
 };
  const count=k=>Object.values(data[k]||{}).filter(Boolean).length;
  const total=Object.values(P).flat().length,pct=Math.round((count('done')+count('quiz')+count('projects'))*100/(L.length*2+total));
