@@ -307,7 +307,8 @@ function QuizExam({questions,onComplete}) {
   );
 }
 function Level({i,data,save}){
-  console.log("Level:", i, "Quiz Questions:", L[i][8]);
+  console.log("Full Level Data:", L[i]);
+console.log("Quiz Questions:", L[i][8]);
  const [t,les,ex,q,opts,ans,task,sol]=L[i],
 [questions,setQuestions]=useState(L[i][8]||[]),
 [pick,setPick]=useState(null),
