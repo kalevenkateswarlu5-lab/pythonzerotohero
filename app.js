@@ -221,17 +221,120 @@ function Code({start,onSave}){
   )
  );
 }
+
+function QuizExam({questions,onComplete}) {
+  const [started,setStarted] = useState(false);
+  const [timeLeft,setTimeLeft] = useState(600);
+  const [answers,setAnswers] = useState({});
+  const [submitted,setSubmitted] = useState(false);
+
+  useEffect(()=>{
+    if(!started || submitted) return;
+
+    const timer = setInterval(()=>{
+      setTimeLeft(prev=>{
+        if(prev <= 1) {
+          clearInterval(timer);
+          setSubmitted(true);
+          return 0;
+        }
+        return prev-1;
+      });
+    },1000);
+
+    return ()=>clearInterval(timer);
+  },[started,submitted]);
+
+  const score = questions.filter(
+    (q,index)=>answers[index]===q[2]
+  ).length;
+
+  const submit = ()=>{
+    setSubmitted(true);
+    onComplete(score,questions.length);
+  };
+
+  const formatTime = seconds =>
+    `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+
+  if(!started) {
+    return h('div',{className:'card space-y-3'},
+      h('h2',{className:'text-2xl font-bold'},'📝 Quiz Exam'),
+      h('p',null,`Total Questions: ${questions.length}`),
+      h('p',null,'Time Limit: 10 Minutes'),
+      h('button',{
+        className:'btn',
+        onClick:()=>setStarted(true)
+      },'Start the Quiz Exam')
+    );
+  }
+
+  if(submitted) {
+    return h('div',{className:'card space-y-3'},
+      h('h2',{className:'text-2xl font-bold'},'Exam Completed'),
+      h('p',{className:'text-xl'},`Your Score: ${score}/${questions.length}`),
+      h('p',null,score>=questions.length*0.6?'Well done!':'Keep practicing and try again.')
+    );
+  }
+
+  return h('div',{className:'space-y-4'},
+    h('div',{
+      className:'card sticky top-2 z-10 flex justify-between items-center'
+    },
+      h('b',null,'Quiz Exam'),
+      h('span',{className:'font-bold text-red-600'},'⏱ '+formatTime(timeLeft))
+    ),
+
+    ...questions.map((q,index)=>
+      h('div',{className:'card',key:index},
+        h('h3',{className:'font-bold mb-3'},
+          `${index+1}. ${q[0]}`
+        ),
+        ...q[1].map((option,j)=>
+          h('button',{
+            key:j,
+            className:'block w-full text-left p-3 mb-2 rounded-lg border '+(answers[index]===j?'border-teal-500 bg-teal-50 dark:bg-slate-700':'border-slate-300'),
+            onClick:()=>setAnswers(prev=>({...prev,[index]:j}))
+          },option)
+        )
+      )
+    ),
+
+    h('button',{
+      className:'btn',
+      onClick:submit
+    },'Submit Exam')
+  );
+}
 function Level({i,data,save}){
- const [t,les,ex,q,opts,ans,task,sol]=L[i],[pick,setPick]=useState(null),[show,setShow]=useState(false);
+ const [t,les,ex,q,opts,ans,task,sol]=L[i],
+[questions,setQuestions]=useState(L[i][8]||[]),
+[pick,setPick]=useState(null),
+[show,setShow]=useState(false);
  return h('div',null,h('h2',{className:'text-2xl font-bold mb-3'},`Level ${i+1}: ${t}`),
-  h('div',{className:'card'},h('p',{className:'mb-2'},les),h('pre',null,ex),
-   h('div',{className:'mt-3'},btn(data.done?.[i]?'Lesson completed ✓':'Mark lesson complete',()=>save({done:{[i]:true}})))),
+  h('div',{className:'card space-y-4'},
+  h('h3',{className:'text-xl font-bold'},'📘 Concept Explanation'),
+  h('div',{
+    className:'whitespace-pre-wrap leading-7 text-slate-700 dark:text-slate-200'
+  },les),
+  h('div',null,
+    h('h4',{className:'font-bold mb-2'},'💻 Example Code'),
+    h('pre',{
+      className:'p-4 rounded-lg bg-slate-900 text-green-300 whitespace-pre-wrap overflow-x-auto'
+    },ex)
+  ),
+  h('button',{
+    className:'btn',
+    onClick:()=>save({done:{[i]:true}})
+  },'Mark as Completed ✓')
+),
+h('div',{className:'mt-3'},btn(data.done?.[i]?'Lesson completed ✓':'Mark lesson complete',()=>save({done:{[i]:true}})))),
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Quiz: '+q),
    opts.map((o,j)=>h('button',{key:j,className:'block in text-left mb-2',onClick:()=>{setPick(j);if(j===ans)save({quiz:{[i]:true}})}},o)),
    pick!==null&&h('p',null,pick===ans?'Correct! 🎉':'Wrong, malli try cheyandi')),
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Coding question: '+task),
    h(Code,{start:data.code?.[i]||'# mee code ikkada raayandi\n',onSave:c=>save({code:{[i]:c}})}),
-   h('button',{className:'underline mt-2',onClick:()=>setShow(!show)},show?'Solution daachu':'Solution chudu'),show&&h('pre',null,sol)));
+   h('button',{className:'underline mt-2',onClick:()=>setShow(!show)},show?'Solution daachu':'Solution chudu'),show&&h('pre',null,sol));
 }
 function App(){
  const [user,setUser]=useState(undefined),[data,setData]=useState(null),[page,setPage]=useState('Dashboard'),[lv,setLv]=useState(0),[menu,setMenu]=useState(false),[err,setErr]=useState('');
