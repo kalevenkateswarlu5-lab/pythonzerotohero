@@ -74,3 +74,53 @@ print(list(gen()))`,"Generator keyword?",["return","yield","next"],1,"n varaku s
         yield i*i
 print(list(sq(5)))`]];
 const P={Beginner:["Calculator","Number Guessing Game","To-Do List"],Intermediate:["Student Marks Manager","Quiz App (file save)","Expense Tracker"],Advanced:["Library Management (OOP)","Weather App (API)","Flask Blog"]};
+
+// Updated English content: Concept 1 - Print & Basics
+
+L[0][1] = `Definition:
+The print() function displays information on the screen.
+
+Explanation:
+In Python, print() is used to display text, numbers, variables, and calculation results.
+
+Syntax:
+print(value)
+
+Example:
+print("Hello Python")
+print(10 + 20)
+
+Output:
+Hello Python
+30
+
+Important Points:
+1. Use print() to display output.
+2. Text must be written inside quotation marks.
+3. Use # to write comments.
+4. Python executes statements from top to bottom.`;
+
+L[0][2] = `print("Hello Python")
+print(10 + 20)
+# This is a comment`;
+
+L[0][3] = "Which function displays output in Python?";
+L[0][4] = ["input()", "print()", "type()"];
+L[0][5] = 1;
+L[0][6] = "Write a Python program to display your name, age, and college name.";
+L[0][7] = `print("My name is Ravi")
+print("Age: 20")
+print("College: ABC College")`;
+
+L[0][8] = [
+  ["Which function displays output in Python?", ["input()", "print()", "type()"], 1],
+  ["Which symbol is used to write a comment?", ["//", "#", "--"], 1],
+  ["What is the output of print(5)?", ["5", "Error", "None"], 0],
+  ["Which statement displays Hello?", ['print("Hello")', 'input("Hello")', 'type("Hello")'], 0],
+  ["What is the output of print(10 + 5)?", ["105", "15", "10 + 5"], 1],
+  ["Which brackets are used with print()?", ["()", "[]", "{}"], 0],
+  ["Are quotation marks required around text?", ["Yes", "No", "Only for numbers"], 0],
+  ["What does print(2 * 3) display?", ["5", "6", "23"], 1],
+  ["Can print() display a variable?", ["Yes", "No", "Only strings"], 0],
+  ["What happens when Python runs a comment?", ["It executes it", "It ignores it", "It displays it"], 1]
+];
