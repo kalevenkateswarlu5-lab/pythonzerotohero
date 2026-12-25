@@ -54,7 +54,7 @@ function Auth(){
   reg&&field('name','Name (ex: ravi21)'),field('email','Email','email'),field('pass','Password','password'),
   h('p',{className:'text-red-500'},err),
   h('button',{className:'btn w-full'},reg?'Register':'Login'),
-  h('button',{type:'button',className:'underline',onClick:()=>setReg(!reg)},reg?'Account undi? Login':'New account? Register'));
+  h('button',{type:'button',className:'underline',onClick:()=>setReg(!reg)},reg?'Account undi? Login':'Kotha account? Register'));
 }
 function MonacoEditor({value,onChange}){
   const ref=React.useRef(null);
@@ -340,16 +340,6 @@ h('div',{className:'mt-3'},btn(data.done?.[i]?'Lesson completed ✓':'Mark lesso
     save({quiz:{[i]:score>=Math.ceil(total*0.6)}});
   }
 }),
-questions.length > 0 && h(QuizExam,{
-  questions,
-  onComplete:(score,total)=>{
-    save({
-      quiz:{
-        [i]: score >= Math.ceil(total * 0.6)
-      }
-    });
-  }
-}),
   h('div',{className:'card'},h('h3',{className:'font-bold mb-2'},'Coding question: '+task),
    h(Code,{start:data.code?.[i]||'# mee code ikkada raayandi\n',onSave:c=>save({code:{[i]:c}})}),
    h('button',{className:'underline mt-2',onClick:()=>setShow(!show)},show?'Solution daachu':'Solution chudu'),show&&h('pre',null,sol));
@@ -369,7 +359,17 @@ const [running,setRunning]=useState(false);
  if(user===undefined)return h('p',{className:'p-6'},'Loading...');
  if(!user)return h(Auth);
  if(!data)return h('p',{className:'p-6'},err||'Loading...');
- const save=o=>db.doc('pyhero_users/'+user.uid).set(o,{merge:true}).catch(e=>alert(e.message));
+ const save=o=>{
+  console.log("Saving data:",o);
+
+  db.doc('pyhero_users/'+user.uid)
+    .set(o,{merge:true})
+    .then(()=>console.log("Saved successfully!"))
+    .catch(e=>{
+      console.error("Save error:",e);
+      alert(e.message);
+    });
+};
  const count=k=>Object.values(data[k]||{}).filter(Boolean).length;
  const total=Object.values(P).flat().length,pct=Math.round((count('done')+count('quiz')+count('projects'))*100/(L.length*2+total));
  const open=i=>{setLv(i);setPage('Lesson')};
@@ -512,7 +512,13 @@ h('pre',{
   )
   );
 }
-else if(page==='Practice')body=h('div',null,h('h2',{className:'text-2xl font-bold mb-3'},'Code practice'),h(Code,{start:'print("Hello")'}));
+else if(page==='Practice')body=h('div',null,
+  h('h2',{className:'text-2xl font-bold mb-3'},'Code practice'),
+  h(Code,{
+    start:data.practiceCode || 'print("Hello")',
+    onSave:c=>save({practiceCode:c})
+  })
+);
  else if(page==='Projects')body=Object.entries(P).map(([k,a])=>h('div',{key:k,className:'card'},h('h3',{className:'font-bold'},k),
    a.map(n=>h('label',{key:n,className:'block py-1'},h('input',{type:'checkbox',className:'mr-2',checked:!!data.projects?.[n],onChange:e=>save({projects:{[n]:e.target.checked}})}),n))));
  
