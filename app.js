@@ -653,13 +653,35 @@ else {
     )
   );
 }
+
  return h('div',{className:'min-h-screen'},
   h('nav',{className:'flex justify-between items-center p-3 bg-indigo-950 text-white'},
-   btn('☰',()=>setMenu(!menu),'md:invisible'),h('b',null,'Python Zero to Hero'),btn(dark?'☀️':'🌙',()=>setDark(!dark))),
+   btn('☰',()=>setMenu(!menu),'md:invisible'),
+   h('b',null,'Python Zero to Hero'),
+   btn(dark?'☀️':'🌙',()=>setDark(!dark))
+  ),
+
   h('div',{className:'md:flex'},
-   h('aside',{className:(menu?'block':'hidden')+' md:block md:w-52 p-3'},
-  ['Dashboard','Roadmap','Challenges','Practice','Projects'].map(p=>h('button',{key:p,className:'block w-full text-left p-2 rounded '+(page===p?'bg-teal-700 text-white':''),onClick:()=>{setPage(p);setMenu(false)}},p)),
-    btn('Logout',()=>{auth.signOut();setPage('Dashboard')},'mt-3')),
-   h('main',{className:'flex-1 p-4 max-w-3xl min-w-0'},body)));
+
+   h('aside',{
+     className:(menu?'block':'hidden')+' md:block md:w-52 p-3'
+   },
+
+    ...['Dashboard','Roadmap','Challenges','Practice','Projects','Leaderboard'].map(p=>
+     h('button',{
+       key:p,
+       className:'block w-full text-left p-2 rounded '+(page===p?'bg-teal-700 text-white':''),
+       onClick:()=>{setPage(p);setMenu(false)}
+     },p)
+    ),
+
+    btn('Logout',()=>{auth.signOut();setPage('Dashboard')},'mt-3')
+   ),
+
+   h('main',{className:'flex-1 p-4 max-w-3xl min-w-0'},body)
+  )
+ );
 }
+
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+
